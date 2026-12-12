@@ -156,8 +156,8 @@ const turn=async()=>{const me=++run;heardAs="";show("say");await tell(S[ms.q[ms.
 const hear=async tapped=>{const me=++run;heardAs="";show("ready");const{alts,err}=await listen(()=>{if(me!==run)return;ring("ready");setTimeout(()=>{if(me===run&&ph==="ready")show("talk")},450)});if(me!==run)return;
 if(!alts.length&&!["","no-speech"].includes(err)){if(!tapped&&err!=="audio-capture")return show("tap");manual=true;return show("judge")}
 const want=S[ms.q[ms.i]][0],best=alts.map(a=>[ratio(a,want),a]).sort((a,b)=>b[0]-a[0])[0];heardAs=best?best[1].trim():"";result(!!best&&best[0]>=.75)};
-const result=async ok=>{const me=++run;show(ok?"pass":ms.t<2?"again":"skip");ring(ok?"right":"wrong");if(!ok&&ms.t<2){ms.t++;await hold(5000);if(me===run)turn();return}
-if(ok)ms.p++;else ms.miss.push(ms.q[ms.i]);ms.i++;ms.t=0;keep("recite-am",ms);await hold(ok?3000:5000);if(me!==run)return;if(ms.i>=ms.q.length)mend();else turn()};
+const result=async ok=>{const me=++run;show(ok?"pass":ms.t<2?"again":"skip");ring(ok?"right":"wrong");if(!ok&&ms.t<2){ms.t++;await hold(4000);if(me===run)turn();return}
+if(ok)ms.p++;else ms.miss.push(ms.q[ms.i]);ms.i++;ms.t=0;keep("recite-am",ms);await hold(ok?3000:4000);if(me!==run)return;if(ms.i>=ms.q.length)mend();else turn()};
 const mend=()=>{leave();view="done";const k=kid(),m=ms.miss,d=new Date(),time=`${d.getHours()}시 ${d.getMinutes()}분`;k.am[ms.date]={p:ms.p,t:ms.q.length,s:ms.s,time};for(const x of Object.keys(k.am).sort().slice(0,-60))delete k.am[x];k.pos=(ms.s+ms.q.length)%40;if(!k.days.includes(day()))k.days.push(day());save(k);const s=ms;ms=null;keep("recite-am",null);
 app.innerHTML=`<div style="padding-top:24px">${bird()}</div><section class="card" style="margin-top:-12px;text-align:center"><h1>아침 암송 끝!</h1><p class="mt">${esc(k.name)}, ${s.q.length}문장 중 ${s.p}문장을 통과했어요.<br>이제 아침 일과를 시작해요.</p>${m.length?`<h3 class="mt">다시 연습할 문장</h3><table>${m.map(n=>`<tr><td style="text-align:start"><b>${S[n][0]}</b><br>${S[n][1]}</td></tr>`).join("")}</table>`:""}<button class="go mt" data-a="home">처음으로</button></section>`;scrollTo(0,0)};
 // ---------- 누르기 ----------
